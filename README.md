@@ -48,6 +48,7 @@ docker compose up --build
 
 Open <http://localhost:3000>.
 If port 3000 is taken, start it with `APP_PORT=3001 docker compose up --build` and open that port instead.
+PostgreSQL uses port 5433 on your computer, and `DATABASE_PORT` changes it in the same way.
 
 Then try these in order:
 
@@ -135,7 +136,8 @@ Run `npm run typecheck` and `npm run lint` for static checks.
 
 ## Develop it
 
-Run each command in its own terminal, then open <http://localhost:5173>.
+Run `npm ci` once, then run each command in its own terminal and open <http://localhost:5173>.
+If you changed `DATABASE_PORT`, set `DATABASE_URL` to match.
 
 ```bash
 docker compose up database
